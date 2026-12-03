@@ -43,6 +43,20 @@
 
 ## 4. 路线与任务分解
 
+### W0 five-check —— done 2026-12-02
+- 动作形态：五查 go/no-go（不产数据、不训模型）：Abaqus 无头冒烟 / 手册锚定 / 教师 API 冒烟 / 模型档位盘点 / G0 判分门
+- 预注册：**R-W0** 主判据 = 五项全绿（G-M0 中）：
+  1. **F-5 Abaqus 无头执行**：`abaqus cae noGUI=<smoke>.py` 建 model → 提交 job → 读 ODB 字段，exit 0 且结果 JSON 断言过（part/step/job/field 存在；位移有限）；证据 reports/W0/abaqus-smoke/
+  2. **F-6 手册锚定**：Scripting User's Guide + Example Problems 定位，版本/格式/规模/位置/sha256（目录 manifest）登记 data/PROVENANCE.md；源件不入 git
+  3. **F-8 教师冒烟**：教师 API 可达、model id 钉死、10 对响应元数据落 reports/W0/teacher_raw/（raw 只增不改；密钥只走 env）
+  4. **F-7 模型档位**：Qwen3-0.6B/1.7B/8B 在位（14B 可选），路径/尺寸/文件数入 reports/W0/model-inventory.json
+  5. **G0 判分门**：tools/eval_plugin.py 判分链（L1∧L2∧L3）+ 手写金标 ≥20 + mutant 四型；gold 100% 满分、mutant 全判错；证据 reports/W0/g0/
+  测量口径：每项以证据文件 + 命令退出码为准；gold 门与 mutant 结果由 evalkit 输出落盘。
+  护栏：任一红即停；F-5 红 → 静态判分降级（API 签名/AST）或诚实停止（RK-1）；F-6/F-8 红 → 不开 W1 数据波；G0 红 → 不跑模型评测列。
+  - 过 → 开 W1 数据管线（`labkit wave W1 data-pipeline`，预注册写死后才跑）
+  - 不过 → 按红项走降级/诚实停止分支；不带未锚事实开波
+- 判决落表（跑后回填）：中 —— F-5 exit 0（8 elems/27 nodes，max|U2|=7.31e-3）；F-6 2900 files/41.7MB（af1a8cc8…）；F-7 0.6B/1.7B/8B(5 shards)/14B(8 shards) 在位；F-8 glm-5.3 10/10 rc=0（thinking 强制）；G0 gold 20/20 + mutant 80/80 判错。指针 reports/W0/{abaqus-smoke,manual-anchor,model-inventory,teacher-smoke,g0}/ + specs/01 F-5~F-8
+
 <!-- labkit:wave-insert（labkit wave 在此标记之前插入波次条目；勿删本行） -->
 
 （波次由 `labkit wave` 逐个开、预注册写死后才许跑：W0 五查门 → W1 数据管线 →

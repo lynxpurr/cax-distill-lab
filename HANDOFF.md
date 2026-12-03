@@ -12,25 +12,20 @@
 4. **模型在位**：本波用到档位的目录存在
 5. **读交接锚**（§4 末尾 3 条）与红线（ft-labkit AGENTS.md §3 + 本仓 AGENTS.md）
 
-## 2. 当前阶段卡（W0 · 五查 go/no-go）
+## 2. 当前阶段卡（W0 已收口 2026-12-02 → W1 待开）
 
-- 范围：G-M0 五项全锚（CONSTITUTION §5）——
-  ①Abaqus 无头执行冒烟：安装路径/版本/许可/命令形态（specs/01 F-5）
-  ②手册获取+登记 PROVENANCE（F-6）：ragflow DeepDoc 加工 → 签名保持规范化
-  （specs/10 §1，D-16）
-  ③教师 API 冒烟 10 对：钉 model id + 响应元数据样本落 reports/W0/（F-8）
-  ④模型档位盘点：0.6B/1.7B 在位确认，8B 落位或下载计划（F-7）
-  ⑤判分插件骨架（tools/eval_plugin.py）+ 手写金标 ≥20 + mutant 四型 → G0 门首跑
-- 方案：specs/10-12 的 W0 前置项；specs/01 待锚项（◇）逐一改 ✓ 并落指针
-- 时序（带门）：M0 五查 → doctor 全绿 → `labkit wave W1 data-pipeline` 填预注册
-  （判决写死才许跑）
-- 交付定义：五项证据落 reports/W0/ + specs/01 待锚项清零 + 本卡回填 + lessons 批次
+- 状态：**W0 五查全绿（G-M0 中）**；证据 reports/W0/；specs/01 F-5~F-8 全部 ✓。
+- 读数：F-5 `abaqus cae noGUI` exit 0（8 elems/27 nodes，max|U2|=7.31e-3）；
+  F-6 2900 files/41.7MB（manifest af1a8cc8…）；F-7 0.6B/1.7B/8B(5 shards)/
+  14B(8 shards) 在位；F-8 `glm-5.3` 10/10 rc=0（thinking 强制）；G0 gold 20/20 +
+  mutants 80/80 判错（四型齐全）。
+- 下一步：`labkit wave W1 data-pipeline` 填预注册（判决写死才许跑）。
 
 ## 3. 波次队列
 
 | 波 | 状态 | 入口报告 |
 |---|---|---|
-| W0 五查门（G-M0） | pending（建仓批已出口径） | reports/W0/ |
+| W0 五查门（G-M0） | **done 2026-12-02（五查全绿，中）** | reports/W0/ |
 | W1 数据管线（教师生成+验证过滤+切分） | 待开（labkit wave） | — |
 | W2 双基线锚定（零样本 + 基座+BM25 臂） | 待开 | — |
 | W3 蒸馏三臂判决（G-D，一期收官） | 待开 | — |
@@ -54,4 +49,7 @@
   件内依赖图） · research/2026-10-02-key-links-analysis.md
 - 2026-12-02 · 公开发布批方案落档（D-18：cax-distill-lab + 保留 distill；私有事实源 +
   公开快照；Apache-2.0；数据/权重不发布） · 私有侧文档 + PLAN §3 D-18
+- 2026-12-02 · W0 五查收口（G-M0 中）：Abaqus 2024 无头冒烟 / 手册 HTML 锚定 /
+  glm-5.3 教师 10 对 / 模型档位全在位 / G0 gold 20 + mutant 80 全绿 ·
+  reports/W0/ + specs/01 F-5~F-8 + PLAN §4 W0 判决
 

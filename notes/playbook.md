@@ -36,6 +36,16 @@
 - 规则：验收谓词锚定被验对象本身（进程表而非绝对 free；无活监听而非无 TCP
   残留）。出处：ft-labkit 04 批。
 
-## §5 本仓落点速查
+## §5 Abaqus 执行与 ODB 探针（W0 晋升）
+
+- 建模+提交+ODB：`abaqus cae noGUI=<script>.py`；纯 Python 用 `abaqus python`
+  （无 CAE kernel）。
+- ODB 探针：`abaqus python probe.py` + `odbAccess.openOdb`（不烧 CAE token）；
+  step/instance 名保持 Abaqus 大小写（如 `Step-1`/`CUBE-1`）；帧数/字段在
+  `odb.close()` 前取；`fieldOutputs["U"]` 缺失按 L2 失败处理。
+- 判分契约：job 名、实例名、步名写进系统提示（如 eval_job/CUBE-1/Step-1），
+  L2 才能做精确对象集断言。
+
+## §6 本仓落点速查
 
 （随波次追加。）

@@ -8,11 +8,11 @@
 
 ## Status
 
-Phase 1, engine #1 (Abaqus): **W0 feasibility gate pending**. This public repository is a snapshot of the method, the governance template, and the evaluation design. Datasets, model checkpoints, and proprietary documentation are **not** distributed.
+Phase 1, engine #1 (Abaqus): **W0 five-check passed (2026-12-02)**; W1 data pipeline is next. This public repository is a snapshot of the method, the governance template, and the evaluation design. Datasets, model checkpoints, and proprietary documentation are **not** distributed.
 
 | Engine | Status | Notes |
 |---|---|---|
-| Abaqus (Python scripting) | Phase 1 (W0) | First engine instance; headless execution is the truth source |
+| Abaqus (Python scripting) | Phase 1 (W0 passed) | First engine instance; headless execution is the truth source |
 | Other CAx engines (COMSOL, Marc, …) | Roadmap | The lab is designed to add engines one at a time; the method is engine-agnostic |
 
 ## The experiment

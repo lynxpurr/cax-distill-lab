@@ -16,21 +16,40 @@
 
 ## 域资产
 
-- **F-5 Abaqus 执行环境**（◇ W0 锚）：安装路径 / 版本 / 许可形态 / 无头命令
-  （`abaqus python` vs `abaqus cae noGUI`）与冒烟结果（建 model + 读 odb 断言）。
-  锚定结果回填本行并追加指针。
-- **F-6 手册语料**（◇ W0 锚）：Abaqus Scripting User's Guide + Example Problems
-  的获取渠道 / 精确版本号 / 规模（页数或条目数）/ 格式（PDF/HTML）/ 存放位置与
-  sha256 指纹。版权状态 = Dassault 专有，私有实验用（D-08）。
-- **F-7 Qwen3-8B（与 14B）权重**（◇ W0 锚）：FT-lab / FEM-lab / med-diag-lab 三家 models 档位
-  盘点；缺则 ModelScope 下载计划 + 磁盘预算（models dirs 见 labkit.toml）。
+- **F-5 Abaqus 执行环境**（✓ W0 锚）：Abaqus 2024（Internal 6.24-1），安装
+  `<Abaqus install root>`；无头命令 = `abaqus cae noGUI=<script>.py`
+  （`abaqus python` 仅纯 Python，无 CAE kernel）；许可 = Flexnet localhost `cae`
+  token（9998/9999 可用）；冒烟 = C3D8R cube（8 elems/27 nodes）→ StaticJob →
+  读 ODB U 场（2 frames，max|U2|=7.31e-3），exit 0。证据
+  reports/W0/abaqus-smoke/（smoke.py / result.json / stdout.log / summary.json /
+  smoke_job.sta）。注意：ODB 的 step 对象在 `odb.close()` 后失效，取帧数须在
+  close 前。
+- **F-6 手册语料**（✓ W0 锚）：本机 Abaqus 2024 英文文档集
+  `$HOME/SIMULIA/Documentation/2024/English`，格式 HTML（3DEXPERIENCE 文档地图）：
+  `SIMACAECAERefMap`（Abaqus/CAE User's Guide，含 scripting 章节）、
+  `SIMACAECMDRefMap`（Abaqus Scripting Reference Guide）、`SIMACAEEXARefMap`
+  （Abaqus Example Problems Guide）。规模 = 2900 files / 41,732,821 B；整集
+  manifest sha256 = `af1a8cc8…a3c35d`；分图指纹见
+  reports/W0/manual-anchor/anchor.json。2024 世代无独立 "Scripting User's
+  Guide" 目录——等价内容见上。版权 = Dassault 专有，私有实验用（D-08）；源件
+  不入 git（W0 裁定）。
+- **F-7 Qwen3-8B（与 14B）权重**（✓ W0 锚）：0.6B/1.7B 在 `FEM-lab/models`，
+  8B/14B 在 `FT-lab/models`；尺寸/文件数/结构见
+  reports/W0/model-inventory/inventory.json。8B = 5 shards / 16.4GB bf16
+  （QLoRA 主档在位）；14B = 8 shards / 29.6GB（W4 可选）；0.6B/1.7B = canary；
+  med-diag models 目录为空。无需下载计划。
 
 ## 教师通道
 
-- **F-8 教师 = GLM-5.3 走 bailian**（◇ W0 锚）：精确 model id、API 形态（兼容
-  模式/OpenAI 协议）、当日冒烟响应元数据样本（10 对）。锚定后钉死进
-  ADL_TEACHER_MODEL 环境变量与 D-03 台账；改动 = 新数据批。参考技能：
-  bailian-cli / bailian-docs-llm-wiki。
+- **F-8 教师 = GLM-5.3 走 bailian**（✓ W0 锚）：model id = `glm-5.3`（token-plan
+  池，`/models` 返回 23；控制台口径 26）；API = OpenAI 兼容 chat completions，
+  base `https://token-plan.cn-beijing.maas.aliyuncs.com`，经 `bl text chat
+  --prime --workspace-id <workspace-id>`；**thinking 强制开启**
+  （`enable_thinking=false` → HTTP 400 "restricted to True"），content 在
+  `message.content`、推理在 `message.reasoning_content`——生成预算须覆盖
+  reasoning（2048 下 2/10 截断：pairs 01/08）。10 对冒烟 10/10 rc=0；证据
+  reports/W0/teacher-smoke/（raw smoke-*.json + summary.json）；密钥只走
+  env/config，不进仓。钉死进 `ADL_TEACHER_MODEL`。
 - **F-9 教师备选 MiMo**（◇ 留观，W4 前锚定即可）：可用接入通道与版本策略。
   不阻塞主线（D-11）。
 
