@@ -8,11 +8,11 @@
 
 ## Status
 
-Phase 1, engine #1 (Abaqus): **W0 five-check passed (2026-12-02)**; W1 data pipeline is next. This public repository is a snapshot of the method, the governance template, and the evaluation design. Datasets, model checkpoints, and proprietary documentation are **not** distributed.
+Phase 1, engine #1 (Abaqus): **W0–W4 closed (2026-12-05)** — data pipeline, H1 baseline, distillation, and one contract-robustness iteration. This public repository is a snapshot of the method, the governance template, and the evaluation design. Datasets, model checkpoints, and proprietary documentation are **not** distributed.
 
 | Engine | Status | Notes |
 |---|---|---|
-| Abaqus (Python scripting) | Phase 1 (W0 passed) | First engine instance; headless execution is the truth source |
+| Abaqus (Python scripting) | Phase 1 (W0–W4 closed) | First engine instance; headless execution is the truth source |
 | Other CAx engines (COMSOL, Marc, …) | Roadmap | The lab is designed to add engines one at a time; the method is engine-agnostic |
 
 ## The experiment
@@ -28,6 +28,20 @@ Main scenario: *one-sentence parametric modeling* — a one-sentence requirement
 Main metric: **executable pass rate on held-out script tasks** — L1 headless run with zero errors ∧ L2 structural assertions ∧ L3 numerical equivalence. No LLM judge in the main metric. B and C share one checkpoint (D-13), so the three-arm design does not double the training budget.
 
 A "no gain" verdict is a valid, preregistered outcome. The student's ceiling is teacher quality × filter quality; black-box distillation cannot fix a teacher that is wrong.
+
+## Results so far
+
+Benchmark: 30 held-out tasks (20 cube + 10 geometry families), strict L1∧L2∧L3 first-shot, no LLM judge.
+
+| Arm | Model | Available |
+|---|---|---|
+| A | general LLM + BM25 (best of 5 models × 4 retrieval conditions) | 2/30 (6.7%) |
+| B | distilled 8B (QLoRA) | 5/30 (16.7%) |
+| C | distilled 8B + BM25 | 9/30 (30.0%) |
+
+A contract-robustness iteration then added ambiguous wording and omitted step names to the training data (the assistant scripts were already verified; no teacher calls). On the same benchmark, B and C reach 30/30 (100%), while in-distribution holdout is 78% and explicit-contract tasks are 60/60. This is a benchmark-specific result: the benchmark's prompt formats are covered by the augmentation. Generalization to unseen wording, unit systems, and longer chains is the next experiment (W5).
+
+Caveats: L3 compares to a reference ODB within 1e-6 relative tolerance, so alternative valid modeling choices can fail; the benchmark is small (30 tasks, wide confidence intervals).
 
 ## Repository map
 

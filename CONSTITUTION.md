@@ -121,3 +121,14 @@ W1-W3 主判分任务 = **中链**（几何→材料→装配→边界→网格�
   中链节奏（D-15）+ ragflow 定位语料加工厂（D-16）；报告生成出主判据
 - 2026-10-02 · §4 增关键判断 8（选域不摇摆：黄金不等式 + W2 头部空间不足 →
   收紧任务空间分支 + 冷僻域记 W4/下一实例候选） · PLAN §3 D-17
+- 2026-12-03 · W1 教师通道例外（PLAN D-19，用户批准 A）：脚本族
+  `qwen3.8-max`（非 thinking + D-14 骨架注入（imports/模型/参数/job；非完整解）
+  + ≤1 repair）/ API·ambiguity `glm-5.3`；两通道各自钉版本、raw/批指纹带
+  channel；§1 与 §4.4 的"教师"在 W1 起按双通道解释，W4 教师 ablation 再定
+  终态；skeleton-only pilot 5/8（first-shot 1/8），full-gold 8/8 为上界
+- 2026-12-03 · W2 增 H1 现状 LLM 知识 benchmark（D-20）：W1 scale 暂缓；
+  30 held-out × 5 模型 × zero-shot/+BM25 + ≤1 repair；H1 阈值 = 最好通用+RAG
+  first-shot 可用率 <50%；H2（蒸馏 vs 通用+RAG ≥15pp）留 W3
+- 2026-12-03 · W2 H1 增强 RAG 条件（D-21）：RAGFlow 语义/混合（use_kg 图）+
+  LightRAG GraphRAG；W3 A/C 主实验仍 BM25；云 embedding/LLM 的 Abaqus 文本
+  外发边界记录（私有实验，不发布）

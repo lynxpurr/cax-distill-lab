@@ -13,6 +13,10 @@
 - 规则：max_length/步数/显存需求实测不估算；NEED=实测峰值+余量。
   出处：med 三次 OOM（ft-labkit docs/methodology.md §8）。
 
+- 契约型 OOD 失败优先做确定性措辞增强（复用已 L3 验证的 assistant，不重跑教师）：
+  W4 把 cube "顶面/底面"→y、几何 prompt 删 "Step-1" 的 4,300 条变体加入训练，歧义 30 条
+  从 30% 升到 100%；显式集天花板说明主读数应放在新措辞/新分布集。
+
 ## §3 评测
 
 - 规则：评测器与 gold 门先行；判分口径改动必须重过 gold 门+阴性对照。
@@ -24,6 +28,9 @@
 - 规则：外部判分依赖（solver 快照/venv）在 data/PROVENANCE 钉 commit SHA
   ——pip file:// 无版本记录，blob 指纹比对可无侵入定位；重钉必重跑锚带。
   出处：ft-labkit 08 批 + 一次 G3 实操。
+- 规则：评测链首跑先做单题端到端 sanity；解析器剥模板前缀（Qwen3 空 think 块）；
+  SFT 的 system 直接复用评测任务 system，防训练/评测格式错配。
+  出处：W3 批（B/C 首判假红 + 几何族 L1 全灭）。
 
 ## §4 检查与 GPU 操作律（晋升项，跨项目携带）
 
@@ -49,3 +56,16 @@
 ## §6 本仓落点速查
 
 （随波次追加。）
+
+## §7 教师通道韧性（W2 代理故障 / W1 配额耗尽，同型二现晋升）
+
+- 通道池：百炼 token-plan（qwen3.8-max 脚本主批；glm-5.3 负责 API/ambiguity）为主；
+  故障时切 DeepSeek 官方 `deepseek-flash`（OpenAI 兼容，`thinking:{"type":"disabled"}`，
+  `requests.Session().trust_env=False` 剥代理）或 zhipu coding 通道。
+- 每次调用：剥离 `HTTP_PROXY/HTTPS_PROXY/ALL_PROXY`（CN 端点直连）、3 次退避重试、
+  记录 model id 与通道（样本 `teacher` 字段）；raw 全量留档。
+- 配额监测：`bl` 的 429 `insufficient_quota` = 月度配额耗尽（带 reset 时间）；
+  批量脚本的 call-fail 分支也必须打进度（否则日志冻结、samples 仍在涨，误判卡死）；
+  监控以 samples 行数为准。
+- 故障重跑：样本带 `call_fail` + `teacher`；`--retry-failed` 从样本文件重建任务换通道重跑；
+  补量用 `--exclude-samples` 排除已尝试 (geom, prompt, params)。
