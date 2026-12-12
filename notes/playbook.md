@@ -8,6 +8,10 @@
 - 规则：新 session 按 HANDOFF §1 五步启动检查走，跳步=停。
   出处：三仓惯例（med HANDOFF）。
 
+- 三张考卷分开报：train loss（拟合）/ holdout（同分布）/ OOD（契约/措辞）；先验评测链
+  （prompt 与 bench 同源、解析剥模板前缀、单题 sanity），再读能力。
+  出处：W3 首版假 0/30（D-23）+ W4 歧义增强 30%→100%。
+
 ## §2 训练工程
 
 - 规则：max_length/步数/显存需求实测不估算；NEED=实测峰值+余量。

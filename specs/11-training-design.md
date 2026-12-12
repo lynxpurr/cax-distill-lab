@@ -36,3 +36,15 @@
   可回溯（specs/10 §5）。
 - nothinking 模板对齐：crosscheck 官方 jinja vs swift 实效 encode 双半场通过
   才开训。
+
+## 5. 实现状态（W3/W4，2026-12-04/05）
+
+- W3：Qwen3-8B QLoRA（r16/α32，4bit bnb，max_length 1792，bs1×accum16，3 epochs，
+  lr 2e-4，828 步，2h36m，loss 0.097，峰值 8.87 GiB）；checkpoint-828。
+- W4：同栈 1 epoch / lr 1e-4 / 545 步 / 1h43m / loss 0.116 / 峰值 9.52 GiB；
+  save_steps 140 + save_total_limit 4（轨迹 140/280/420/545）。
+- 模板对拍：Qwen3 原始版非思考 = `--template qwen3 --enable_thinking false`；官方 jinja
+  vs swift encode 文本+掩码边界全等（`reports/W3/check_template.py`）。
+- 推理：swift infer 4bit + `--adapters`（8B bf16 装不进 16GB）；输出需剥空 `<think>` 前缀。
+- 教训：1 epoch 在 ~8.7k 语料上 step 140 即到平台；`save_total_limit=2` 会删掉轨迹所需的
+  中间 checkpoint（W3 只剩 800/828，W4 改为 4 个）。

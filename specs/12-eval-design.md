@@ -60,3 +60,37 @@
 - 脚本任务（主判据）：留出函数族生成 + 手写金标（specs/10 §6 切分纪律；
   数据永不入训练）。
 - 通用能力回归：30–50 条通用问答前后测（掉幅 <10pp，辅助读数）。
+
+## 6. 实现状态（W2–W4；D-23/D-24）
+
+- 主判据（W2/W3/W4 同一 30 任务）：L1∧L2∧L3 first-shot，无 repair，无 LLM judge；
+  L3 = u_min/u_max 与参考 ODB 1e-6 相对；A 6.7%、W3 C 30%、W4 B/C 100%（caveat 见 PLAN W4）。
+- D-23：评测提示必须与 bench 任务对象逐字一致（`item.get("system", SYSTEM)` +
+  `item["prompt"]`）；L4 护栏 `reports/W3/check_eval_prompts.py`（0 mismatch 才放行）。
+- D-24 评测 v2：双契约（显式 60 / 歧义 30）+ L1/L2/L3/l3_tol/rel_err/taxonomy/Wilson CI；
+  显式集饱和（60/60）、歧义集为判别集；taxonomy step/axis 暴露契约型失败。
+- 已知缺口：`geometry-10` 源 system 无 "分析步 Step-1"（L2 却要求）；W5 新评测集须补齐；
+  W0/H1 历史读数保留不改。
+- 证据：`reports/W2/bench*`、`reports/W3/eval-*`、`reports/W4/evalv2-*` + `eval-v2-report.md`。
+
+## 7. 实现状态（W5；E5/E5b + eval_e5）
+
+- **E5 未见族评测集**（2026-12-05，40 条四族 ×10）：A 未见措辞 / B 单位制（m·Pa、µm·kPa、
+  GPa、cm → mm–N–MPa）/ C 长链 ODB（RF 合力、Mises、极值节点、双步、复合——extract
+  标记断言）/ D 新几何（CPS4R、CPE4R、T3D2+集中力、圆柱、楔形）；参数全取训练网格外值；
+  system 契约一律含"分析步 Step-1"（§6 的 geometry-10 缺口自此补齐，历史读数不改）。
+  门：泄漏三查 0 + 自检门（金标 40/40 + mutant 88/88）。轴对称因本机 API 判死改平面应变。
+- **E5b 真·全新族**（2026-12-07，8 条）：L 形剖面 / 样条穹顶 / 椭圆截面柱（z 轴 U3）/
+  2D 圆环内压——不在 W1 六族、w5enh 五族与 E5；门同上（泄漏 0 + 8/8 + mutant 16/16）。
+  用途：覆盖增强后的「第 6 族外推」读数。
+- **eval_e5 驱动器**（reports/W5/eval_e5.py，D-24 同源扩展）：C 族 extract 数值断言
+  （print 标记自 stdout.log + abaqus.rpy 解析，容差 1e-3）；taxonomy 增 unit-slip
+  （u 比值 ≈1e±3/±6 判单位滑档）/ extract-missing / extract-numeric / geometry-exec；
+  金标自检 + mutant 模式（G0 纪律的 E5 对应物）；结果行按 user 内容前缀配对
+  （防上游乱序，实测 swift 保序但配不上即硬失败）。
+- **判分管线加固（2026-12-06/07 实证事故）**：eval_runner 进程组终止（Abaqus 求解内核孤儿
+  37.6G 触发系统 OOM）；infer 前 rm -f（swift --result_path 追加写）；eval_holdout
+  ids[i] 越界防护。判分口径本身未变（数值比对、无 LLM judge）。
+- **W5 读数分层**：原判（W4 zero-shot）不中（32.5%、D 0/10）→ 增强 r1–r4（r3 最优：
+  E5 87.5%、歧义 86.7% 轻微回退）→ E5b 外推读数。同一判分器/期望值贯穿。
+- 证据：`reports/W5/`（e5.jsonl、e5b.jsonl、eval-e5-*、w5enh-*、round1/ 快照）。

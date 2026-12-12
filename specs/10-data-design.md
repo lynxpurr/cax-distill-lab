@@ -75,3 +75,16 @@ SFT 条目与教师 raw 的映射经 `teacher_meta.raw_path` 永远可回溯。
 
 - 目标：过滤后 5k–15k 条（族配额 W1 预注册写死）。
 - W1 出口 = 语料落 data/ + SHA256SUMS + PROVENANCE 登记（RK-10 中途止损点）。
+
+## 8. 实现状态（W1/W4，2026-12-04/05）
+
+- W1 落地：5,175 条（train 4,415 = 4,300 脚本 + 115 QA；holdout 760；eval 30）；
+  主批 qwen3.8-max 3,005 + DeepSeek 官方 `deepseek-flash` 重跑 874 + 补量 1,148；
+  验收 L1∧L2∧L3（1e-6）；泄漏三查（prompt/id/参数键）0 重叠；eval 参数泄漏排除 63 条。
+- 生成器：`reports/W1/scale/gen_scale.py`（六族 × 五提示族 × 参数网格；分片/重跑/补量）；
+  骨架库 `reports/W1/scale/skeletons/`（6/6 过 L1/L2/L3）。
+- W4 增强：8,708 条 = W1 4,415（移除 negative 7）+ 4,300 条**确定性歧义变体**
+  （cube "顶面/底面"→assistant 用 y；几何 prompt 删 "分析步 Step-1"→assistant 仍建步）；
+  变体复用已 L3 验证的 assistant，不重跑教师。
+- 偏差记录：QA 1,240 条按唯一 prompt 去重后 115 条（20/10/10% 配额未按原样满足）；
+  代理/配额故障的通道切换见 PLAN D-22 与 playbook §7。
