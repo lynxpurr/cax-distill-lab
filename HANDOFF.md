@@ -4,10 +4,15 @@
 > notes/playbook.md；操作路由 → .agents/skills/cax-distill-lab/SKILL.md；工具纪律 →
 > ft-labkit AGENTS.md。
 
-## 0. 现状一页纸（2026-12-08 · W6 已收线）
+## 0. 现状一页纸（2026-12-13 · 一期收官完毕，清扫批收尾）
 
-- **阶段：W0–W6 全部收口**；公开仓仍在 `a74abca`（W0–W4 快照；W5/W6 未同步）；
-  私有 develop 含 W6 全程（收线时已推）。
+- **阶段：W0–W6 + 收官批 + 清扫批全部落地，一期闭合零悬挂**；公开仓 main 已推
+  `809071e`（W5+W6 快照 `2df2854` + README 双语一期终态），**本地另有 `16964f8`
+  待用户确认推送**（收官文档同步 + skill 名/仓外路径清洗；scan PASS、与提交态
+  导出逐字节一致）；私有 develop `1ff3ed3` 已推。
+- **下一 session 首项**：无必做项——等两件事之一：①用户确认推 `16964f8`
+  （推后 preopen --published + §7 映射补行）；②用户定向二期（D-27 入口：E5b 扩尺
+  16–24 条 → 14B 载体抽象语料 → 14B bf16 复核；GPU 归 他线项目 至约 12-18，勿动）。
 - **W6 终态**（容量对拍 + 规模消融，五臂全矩阵 = 4B bf16 LoRA ×{100,50,25}% +
   8B QLoRA r3 基线 + 14B QLoRA；同 r3 语料/配方/1193 步；探索性读数闭合）：
   - **族间抽象（E5b，主读数）**：4B-100 **1/8** / 4B-50、4B-25 0/8 / 8B 0/8 /
@@ -28,9 +33,11 @@
   14B 记容量前沿工件=二期抽象载体）；D-27 一期收官（W7 不开）+ 二期入口清单
   （E5b 扩尺 → 14B 抽象语料 → 14B bf16 复核）。14B/8B loss 对比措辞已修正
   （"量化惩罚"是假设不是测量，成因未消融）。
-- **收官批进行中**：A 臂补测 = automation 2026-12-13 00:10 CST（配额 429 实测、
-  重置 16:00 UTC；批后判分回填 PLAN W5 补测行，不改判决）；一期总结件
-  reports/phase-1-closeout.md 已落；公开仓 W5+W6 同步到提交为止（push 单独等确认）。
+- **收官批全部完成（2026-12-13）**：A 臂补测落地（E5 BM25 2/40=5% → +15pp 分量成立
+  r3 +82.5pp/14B +87.5pp，不改判决，PLAN W5 补测行 + `c11792f`）；一期总结件
+  reports/phase-1-closeout.md；公开仓两连推（`2df2854` W5+W6 快照、`809071e` README
+  双语一期终态，均 preopen --published PASS，映射 §7）。**一期全链闭合，无悬挂。**
+  二期入口见 D-27；GPU 归 他线项目 训练占用（约至 12-18，他线任务勿动）。
 - **红线**：不变（D-08 数据/评测/checkpoint 不发布；公开树无私有痕迹；外发只草拟；
   破坏性操作逐项授权）。
 
@@ -41,8 +48,8 @@
 3. **载具可跑**：swift bin 在位（`$HOME/projects/FT-lab/.venv-swift/bin/swift`）；`labkit doctor` 全绿
 4. **模型在位**：Qwen3-8B（`$HOME/projects/FT-lab/models/Qwen3-8B`）、教师通道可用
 5. **读 §0/§4 末尾锚 + 红线**（ft-labkit AGENTS.md §3 + 本仓 AGENTS.md）
-6. **公开仓状态**：`git -C $HOME/projects/cax-distill-lab log --oneline -2` 应为 `a74abca`；
-   不要未经确认推送
+6. **公开仓状态**：`git -C $HOME/projects/cax-distill-lab log --oneline -2` 应为
+   `809071e`（若见 `16964f8` 则推送已完成）；不要未经确认推送
 
 ## 2. 当前阶段卡（一期收官批 2026-12-12 → A 臂落地后收官完毕）
 
@@ -118,8 +125,11 @@
 - 2026-12-07 · Stage 2 E5b 开工：真·全新四族（L 形/样条穹顶/椭圆/圆环内压，探针判死旋转体/球体）8/8 建成；泄漏 0；自检门金标 8/8 + mutant 16/16；r3 零样本判分中 · reports/W5/build_e5b.py + e5b.jsonl + e5b-selftest.json
 - 2026-12-07 · 文档盘点校准（本次）：快照 reports/W5/doc-snapshot-2026-12-07/；重写 HANDOFF §0/§2/§3；specs/12 §6 补 W5 实现状态；lessons W5 批（四管线事故 + 追加制编辑违规 ×5）；PROVENANCE 补 r3/r4 语料与 e5b · 本件 + specs/12 + notes/lessons.md + data/PROVENANCE.md
 - 2026-12-07 · W5 收线（用户批准 a 方案，容量对拍转下一 session）：终态三级链（措辞泛化 ✓/逐族覆盖 ✓/E5b 0/8 族间不外推 ✗）；A 臂未测省略（不影响判决，12-12 后可补）；labkit close 门 + 私有仓 push + skill 维护随收线执行 · PLAN §4 W5 收线行 + 本件 §0/§2
-- 2026-12-07 · 收尾批：lessons W5 批 + handoff-driven-continuation skill 追加 6 条（进程组终止/swift 追加写/管道吞错/追加制规程/主机本地日期/迭代收敛预算，均在仓外）；卫生清扫：公开树私有痕迹扫描仅存量 ft-labkit 工具引用（12-05 preopen PASS 既有态，W5 同步时按 §5 流程重扫）、12-08 日期残留仅 doc-snapshot 快照件（历史证据保留）、待填 0、未推送 0 · notes/lessons.md + ~/.zcode/skills/（仓外）+ 本行
+- 2026-12-07 · 收尾批：lessons W5 批 + 经验沉淀到仓外共享 skill（私有侧）（进程组终止/swift 追加写/管道吞错/追加制规程/主机本地日期/迭代收敛预算，均在仓外）；卫生清扫：公开树私有痕迹扫描仅存量 ft-labkit 工具引用（12-05 preopen PASS 既有态，W5 同步时按 §5 流程重扫）、12-08 日期残留仅 doc-snapshot 快照件（历史证据保留）、待填 0、未推送 0 · notes/lessons.md + 仓外 skill 目录（私有侧）+ 本行
 - 2026-12-08 · W6 开波（用户 D1=a）：预注册 R-W6 探索性三考卷（E5b 0/8 基线冻结）+ 4B 模板门 qwen3_nothinking 全等 + 消融语料 50/25%（seed 42）+ 4B bf16 LoRA 100% 点火 · PLAN §4 W6 + reports/W6/ （提交号私有侧可查）
 - 2026-12-08 · W6 全臂收官：4B-100（E5 85%/歧义 90%/**E5b 1/8**）→ 4B-50（85%/76.7%/0）→ 4B-25（87.5%/73.3%/0）→ 14B 探针过（峰 13.5GB 无 offload）→ 14B QLoRA 6h26m（**E5 92.5% 全臂最高/歧义 76.7%/E5b 3/8**）；判决落表：容量买覆盖余量+部分族间迁移、非抽象开关；护栏吃数据不吃容量；泄漏复跑覆写事故 1 起（backup/restore 修复） · PLAN §4 W6 判决行 + reports/W6/ （提交号私有侧可查）
 - 2026-12-12 · 一期收官批（用户"按建议执行"）：D-26 双轨记档（r3 最优 + 14B 容量前沿工件）/ D-27 一期收官 + 二期入口（E5b 扩尺→14B 抽象语料→14B bf16）；14B/8B loss"量化惩罚"措辞修正（同为 4bit，成因未消融）；A 臂补测载具 run_e5_arm_a.py + 探针实测 429（重置 16:00 UTC）→ automation 排 12-13 00:10 CST；一期总结件 reports/phase-1-closeout.md（矩阵+模型卡+28.2 GPU·h 成本账+caveats）；注意：GPU 被他线训练任务占用至约 12-18（勿动） · PLAN §3 D-26/D-27 + reports/phase-1-closeout.md + 本件 §0/§2
+- 2026-12-13 · A 臂补测落地（automation 00:10 CST 批）：E5 B 口径 BM25 **2/40=5%**（A1/B1/C0/D0；exec28+geo10）→ **+15pp 分量成立**（r3 +82.5pp、14B +87.5pp），与 W2 H1 同量级；探针过 + 40/40 零失败；不改任何已落判决 · PLAN §4 W5 补测行 + reports/W5/eval-e5-E5-A-BM25-* + `c11792f`
+- 2026-12-13 · 一期收官完毕：收官批五项全落（D-26/D-27、措辞修正、总结件、公开仓 `2df2854`+`809071e` 两推、A 臂补测）；无悬挂 · 本件 §0/§2
+- 2026-12-13 · 清扫批（用户盘点指令）：快照 doc-snapshot-2026-12-13/ → specs/11 §6 + specs/12 §8 补 W5/W6 实现状态、map.md M1 一期终态戳（杠杆×失败轴五条）、PLAN 变更记录 3 行、lessons 收官批（母本刷新/扫描器窄面/配额排程/skill 名泄漏）；skills：public-release-gate 新增 2026-12-12/13 节 + 扩展扫类别补 skill 名（`06f313a`/`5d9f6ea`，只提交自己的文件）；公开树扫出 skill 名 ×3 → transforms 清洗 → 公开克隆本地 `16964f8` 待确认推送；导出器 allowlist 走 git archive HEAD（未提交改动不进树，实测复盘记档） · reports/doc-snapshot-2026-12-13/ + `1ff3ed3` + 本件 §0/§1
 

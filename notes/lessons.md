@@ -147,7 +147,7 @@ L4 护栏 reports/W3/check_eval_prompts.py（防第三次）。
   主体、改完 grep -c 验证行数。
 - **判分器扩展的自检门可以复用**：eval_e5 的 gold+mutant 自检模式（金标 100% +
   mutant 全判错）对任何新断言类型（extract 标记）都是廉价保险，扩展口径时先跑它。
-晋升记录：管线卫生四坑 → skill（handoff-driven-continuation 收尾批）；覆盖/容量
+晋升记录：管线卫生四坑 → 仓外共享 skill；覆盖/容量
 分界 → PLAN W5 判决行 + D-25。
 
 ## 2026-12-08 · W6 批（容量对拍 + 规模消融）
@@ -171,5 +171,25 @@ L4 护栏 reports/W3/check_eval_prompts.py（防第三次）。
 - **显存探针先行换来零浪费点火**：14B QLoRA 3 步探针（峰值 13,481/15,826 MiB、
   20.3s/it）把"是否 offload、全程多久"变成点火前已知数——长训前先花 15 分钟
   探针，比中途 OOM 重启省一轮。
-晋升记录：检查器覆写坑 → skill（handoff-driven-continuation W6 批）；容量/数据
+晋升记录：检查器覆写坑 → 仓外共享 skill；容量/数据
 分界 → PLAN W6 判决行。
+
+## 2026-12-13 · 收官批（发布边界与配额排程）
+
+- **同步批必含公开母本刷新**：W5+W6 快照推完后公开 README 的 Status 仍写"W0–W4
+  closed"——导出器只搬运母本，母本没人刷就原样过期。发现路径是读者视角核对
+  （README 声明 vs 仓内 PLAN 状态）。同步 checklist 末行固定加一条：母本
+  README/README.zh 的 Status 与 Results 是否反映最新里程碑。
+- **扫描器禁则窄于真实泄漏面**：FORBIDDEN_PATTERNS 拦住了 Abaqus 求解内核，但拦不住私有
+  commit 短哈希（×14 处）与他线项目代号（他线项目）。每次同步跑扩展扫（短哈希/他线
+  名/配额态/绝对路径），修复出口放在**导出器 transforms**（私有件保真、公开件清洗），
+  不在源文件自审——自审会悄悄降级私有记录的指针价值。
+- **配额门控 API 批的排程模式**：探针实测（429 + 重置点原样回传）→ automation 排到
+  重置后 → 触发时先复探针再放批、QUOTA 自停不硬跑。本次 40/40 零失败落地；排程
+  prompt 里写死红线（不动 GPU）与失败处置（报告并停，不自行改期）。
+- **skill 名与仓外路径会搭 lessons 晋升行流出**（清扫批实测第四坑）：W5/W6 批的
+  "晋升记录：→ skill 名（私有侧）"把私有 skill 名与 用户级 skill 目录/
+  路径带进了公开树（12-05 PASS 后新增面，扫描器不拦）。扩展扫类别 +skill 名/仓外
+  路径；清洗出口同样在导出器 transforms（4 条）。
+晋升记录：发布边界两坑 → public-release-gate skill；配额排程模式 → 同 skill
+（batch/quota 条目）。

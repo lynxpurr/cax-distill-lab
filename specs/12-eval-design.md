@@ -94,3 +94,17 @@
 - **W5 读数分层**：原判（W4 zero-shot）不中（32.5%、D 0/10）→ 增强 r1–r4（r3 最优：
   E5 87.5%、歧义 86.7% 轻微回退）→ E5b 外推读数。同一判分器/期望值贯穿。
 - 证据：`reports/W5/`（e5.jsonl、e5b.jsonl、eval-e5-*、w5enh-*、round1/ 快照）。
+
+## 8. 实现状态（W6 三考卷 + A 臂补测，2026-12-08/13）
+
+- **W6 三考卷口径**（R-W6 探索性）：E5 40 条覆盖保持（B 臂主读、C 臂同报）+ E5b 8 条
+  族间抽象（对照 0/8 基线）+ 歧义 30 护栏；同批附带显式 60 / holdout 60。评测链
+  `reports/W6/run_w6_eval_{4b,14b}.sh`（三考卷 + 附带一条链；rm -f 前置、泄漏复跑
+  backup/restore 保 W5 原件）。
+- **4B nothinking 输出形态**：无 think 前缀，判分器 strip 正则幂等无害；14B 维持
+  qwen3 + enable_thinking false + 4bit 推理。
+- **A 臂补测**（2026-12-13，`reports/W5/run_e5_arm_a.py`）：W2 口径逐字（bl --prime、
+  t=0.2、max 4096、BM25 top-4 拼接于 prompt 后）；输出行按 user 前缀对齐复用 eval_e5
+  判分。读数 2/40=5%（exec 28 / geometry-exec 10）→ +15pp 分量成立（r3 +82.5pp）。
+- **W6 读数**（详见 PLAN §4 W6 判决行）：E5 覆盖 85→85→87.5→87.5→92.5% 随容量单调；
+  E5b 0→1→0→0→3/8；歧义 27/23/22/26/23（吃数据不吃容量）；显式五臂全满、holdout 全平。
